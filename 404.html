@@ -22,6 +22,8 @@
     .code { font: 800 clamp(88px, 22vw, 180px)/1 'Martian Mono', monospace; font-stretch: 85%; letter-spacing: -.04em; color: #3ecf8e; }
     h1 { margin: 12px 0 8px; font-size: 22px; }
     p { margin: 0 auto; max-width: 420px; color: #7f8d86; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 18px; font-size: 14px; }
+    .links a { color: #8fe3b9; }
     a.btn {
       display: inline-flex; gap: 10px; margin-top: 28px; padding: 14px 22px; border-radius: 10px;
       background: #3ecf8e; color: #06120b; font-weight: 700; text-decoration: none;
@@ -32,7 +34,16 @@
   <main>
     <div class="code">404</div>
     <h1>Nothing at this address.</h1>
-    <p>The page you're looking for isn't here. Everything lives on the home page.</p>
+    <p>The page you're looking for isn't here. Try one of these:</p>
+    <nav class="links" aria-label="Pages">
+      <a href="/free-offer">Free offer</a>
+      <a href="/app-development">App development</a>
+      <a href="/website-development">Website development</a>
+      <a href="/presentation-design">Presentation design</a>
+      <a href="/excel-automation">Excel &amp; Google Sheets</a>
+      <a href="/work">Our work</a>
+      <a href="/about">About</a>
+    </nav>
     <a class="btn" href="/">Go to vilarci_dev →</a>
   </main>
 </body>

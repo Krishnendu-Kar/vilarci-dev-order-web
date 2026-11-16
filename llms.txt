@@ -1,0 +1,36 @@
+# Vilarci Dev
+
+> Vilarci Dev (https://dev.vilarci.in) is the development team of Vilarci, a company from Tamluk, Purba Medinipur, West Bengal, India, founded by Krishnendu Kar (Founder & CEO, https://vilarci.in/about_us). It builds mobile apps, websites, presentations and Excel / Google Sheets for clients across India. The team is behind 10+ Play Store apps and 50+ websites used by lakhs of people.
+
+Key facts:
+
+- Services: Android and iOS app development (backend, login, admin panel, store publishing); websites (landing pages, business sites, e-commerce, booking, web apps); presentation design (pitch and investor decks, company profiles, college slides); Excel and Google Sheets (MIS reports, dashboards, formulas, macros, automation, templates).
+- Apps are published through Vilarci's Google Play organisation account, so they can go live the same day without the 14-day closed test that new personal accounts need. Organisation accounts can also publish financial apps. The app can be transferred to the client's own account at any time.
+- Limited-time offer (https://dev.vilarci.in/free-offer): Vilarci builds apps, websites, presentations and Excel sheets free; Vilarci charges ₹0. If a project needs a domain, hosting or a store account, the client pays those providers directly. The offer can end without notice; orders sent while it runs are built free.
+- Ordering: describe the project in the form at https://dev.vilarci.in/#order. No payment or account needed; the email is verified with a 6-digit code. A plan and timeline come back in 1-2 days, before any work starts.
+- Clients own the result: source code and design files are handed over at the end.
+- Small jobs (one deck, one spreadsheet) are welcome.
+- Vilarci's own products include Vilarci E-Split, a free bill-splitting app on Google Play (https://esplit.vilarci.in/).
+
+## Pages
+
+- [Home and order form](https://dev.vilarci.in/)
+- [Free offer: free app, website, PPT and Excel development](https://dev.vilarci.in/free-offer)
+- [Mobile app development](https://dev.vilarci.in/app-development)
+- [Website development](https://dev.vilarci.in/website-development)
+- [Presentation design](https://dev.vilarci.in/presentation-design)
+- [Excel and Google Sheets](https://dev.vilarci.in/excel-automation)
+- [About Vilarci Dev](https://dev.vilarci.in/about)
+- [Our work: apps and websites built by Vilarci Dev, with their status](https://dev.vilarci.in/work)
+- [Restaurant ordering app and website](https://dev.vilarci.in/restaurant-app)
+- [Website and app for coaching institutes](https://dev.vilarci.in/coaching-institute-website)
+- [Billing and stock app for shops](https://dev.vilarci.in/shop-billing-app)
+- [Clinic website with appointment requests](https://dev.vilarci.in/clinic-website)
+- [Delivery app for local businesses](https://dev.vilarci.in/delivery-app)
+
+## Contact
+
+- support@vilarci.in
+- WhatsApp: https://wa.me/919332342430
+- Instagram: https://www.instagram.com/vilarciofficial/
+- YouTube: https://www.youtube.com/@vilarciofficial

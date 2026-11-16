@@ -1,6 +1,14 @@
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
 
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+# Images rarely change: cache them for a week (a changed image needs a new file name
+# to show at once). HTML, CSS and JS keep Pages' default, so edits show at once.
+/*.jpg
+  Cache-Control: public, max-age=604800
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -1,0 +1,12 @@
+# Screenshots shown on dev.vilarci.in/work, in this order (up to 7). Only files listed here
+# are used. "file name | Caption" sets the caption in the viewer.
+#
+# Left out on purpose (public page):
+#   profile phone buyer app page.jpg  - home address, birthday, part of phone and email
+#   wallet phone buyer app page.jpg   - UPI ID shows through the blur, refund balance
+#   shop phone buyer app page.jpg     - a real seller's street address (add it back if they agree)
+bring for me phone buyer app page.jpg | Bring For Me
+home phone buyer app page.png | Home
+search phone buyer app page.jpg | Search
+cart phone buyer app page.jpg | Cart
+orders phone buyer app page.jpg | Orders

@@ -153,3 +153,11 @@ supabase/
 
 # Editor settings
 .vscode/
+
+# Original screenshots stay on this PC. The site only needs the web copies in img/work/
+# (built by tools/build-work-images.py), and some originals hold personal details. This repo
+# is served as the website, so anything committed under assets/ would be public.
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.png
+assets/**/*.webp

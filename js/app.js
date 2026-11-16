@@ -75,6 +75,7 @@
   const count = $('#desc-count');
   const preview = $('#json-preview');
   const progress = $('#preview-progress');
+  const formProgress = $('#form-progress');
   const formErr = $('#form-err');
   const submitBtn = $('#submit-btn');
   const termBody = $('.term-body');
@@ -157,6 +158,8 @@
       .filter(Boolean).length;
     progress.textContent = filled === 4 ? 'ready to send' : `${filled} / 4 required fields`;
     progress.parentElement.classList.toggle('ready', filled === 4);
+    formProgress.textContent = progress.textContent;
+    formProgress.parentElement.classList.toggle('ready', filled === 4);
   }
 
   form.addEventListener('input', (e) => {
@@ -182,6 +185,14 @@
       setTimeout(() => desc.focus({ preventScroll: true }), REDUCED ? 0 : 700);
     });
   });
+
+  // service pages link to /?order=app#order: preselect that type, then tidy the address
+  const wanted = new URLSearchParams(location.search).get('order');
+  const wantedBox = wanted && $(`input[name="types"][value="${CSS.escape(wanted)}"]`, form);
+  if (wantedBox) {
+    wantedBox.checked = true;
+    history.replaceState(null, '', '/#order');
+  }
 
   async function typeLine(text, cls) {
     const line = document.createElement('span');

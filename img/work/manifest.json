@@ -1,0 +1,37 @@
+{
+ "vilarci-buyer": {
+  "shape": "phone",
+  "images": [
+   {
+    "label": "Bring For Me",
+    "sm": "/img/work/vilarci-buyer/01.jpg",
+    "w": 420,
+    "h": 891
+   },
+   {
+    "label": "Home",
+    "sm": "/img/work/vilarci-buyer/02.jpg",
+    "w": 375,
+    "h": 737
+   },
+   {
+    "label": "Search",
+    "sm": "/img/work/vilarci-buyer/03.jpg",
+    "w": 420,
+    "h": 891
+   },
+   {
+    "label": "Cart",
+    "sm": "/img/work/vilarci-buyer/04.jpg",
+    "w": 420,
+    "h": 891
+   },
+   {
+    "label": "Orders",
+    "sm": "/img/work/vilarci-buyer/05.jpg",
+    "w": 420,
+    "h": 891
+   }
+  ]
+ }
+}
