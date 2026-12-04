@@ -738,16 +738,43 @@
               </div>
 
               <div class="q-row">
-                <fieldset class="q" data-field="budget">
-                  <legend><span class="prompt">&gt; 03</span> Budget</legend>
-                  <div class="chips chips-col">
-                    <label class="chip radio"><input type="radio" name="budget" value="under-5k" /><span class="box"></span>Under ₹5k</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="5k-10k" /><span class="box"></span>₹5k – ₹10k</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="10k-15k" /><span class="box"></span>₹10k – ₹15k</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="15k-50k" /><span class="box"></span>₹15k – ₹50k</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="50k-1.5L" /><span class="box"></span>₹50k – ₹1.5L</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="1.5L+" /><span class="box"></span>₹1.5L+</label>
-                    <label class="chip radio"><input type="radio" name="budget" value="not-sure" /><span class="box"></span>Not sure yet</label>
+                <fieldset class="q budget-q" data-field="budget" data-free-offer>
+                  <legend>
+                    <span class="prompt">&gt; 03</span> Budget
+                    <span class="budget-badge" aria-hidden="true">₹0 · waived</span>
+                  </legend>
+                  <div class="budget-stage" id="budget-stage">
+                    <div class="chips chips-col budget-options" aria-hidden="true">
+                      <span class="budget-scan" aria-hidden="true"></span>
+                      <label class="chip radio"><input type="radio" name="budget" value="under-5k" disabled /><span class="box"></span><span class="chip-text">Under ₹5k</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="5k-10k" disabled /><span class="box"></span><span class="chip-text">₹5k – ₹10k</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="10k-15k" disabled /><span class="box"></span><span class="chip-text">₹10k – ₹15k</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="15k-50k" disabled /><span class="box"></span><span class="chip-text">₹15k – ₹50k</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="50k-1.5L" disabled /><span class="box"></span><span class="chip-text">₹50k – ₹1.5L</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="1.5L+" disabled /><span class="box"></span><span class="chip-text">₹1.5L+</span><span class="chip-void">₹0</span></label>
+                      <label class="chip radio"><input type="radio" name="budget" value="not-sure" disabled /><span class="box"></span><span class="chip-text">Not sure yet</span><span class="chip-void">₹0</span></label>
+                    </div>
+
+                    <div class="budget-offer" role="status">
+                      <div class="budget-offer-top">
+                        <span class="budget-offer-live"><span class="live-dot" aria-hidden="true"></span>Live offer</span>
+                        <span class="budget-offer-kicker">// budget waived</span>
+                      </div>
+
+                      <div class="budget-offer-hero">
+                        <p class="budget-offer-price"><b>₹0</b></p>
+                        <div class="budget-offer-meta">
+                          <span class="cells budget-offer-cells" data-offer-cells aria-label="FREE">FREE</span>
+                          <span class="budget-offer-label">Development fee</span>
+                        </div>
+                      </div>
+
+                      <div class="budget-offer-ticker" aria-hidden="true">
+                        <canvas data-scene="ticker" data-rows="3" data-cell="15" data-text="LIMITED-TIME OFFER · ₹0 DEV FEE · "></canvas>
+                      </div>
+
+                      <p class="budget-offer-note">No budget needed — <b>Vilarci builds it free.</b></p>
+                    </div>
                   </div>
                 </fieldset>
 

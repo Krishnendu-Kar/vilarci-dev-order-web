@@ -15,8 +15,8 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ───────────── headline: text set in shaded cells ───────────── */
-  $$('[data-cells]').forEach((el) => {
+  /* ───────────── headline & offer tag: text set in shaded cells ───────────── */
+  function initCells(el, autoScramble) {
     const text = el.textContent;
     el.textContent = '';
     let i = 0;
@@ -48,11 +48,17 @@
       };
       tick();
     };
-    $$('.cell', el).forEach((cell, n) => {
-      scramble(cell, 500 + n * 70);
+    const runScramble = () => {
+      $$('.cell', el).forEach((cell, n) => scramble(cell, 450 + n * 70));
+    };
+    $$('.cell', el).forEach((cell) => {
       cell.addEventListener('pointerenter', () => scramble(cell, 260));
     });
-  });
+    if (autoScramble) runScramble();
+    return runScramble;
+  }
+
+  $$('[data-cells]').forEach((el) => initCells(el, true));
 
   /* ───────────── scroll reveal ───────────── */
   const io = new IntersectionObserver((entries) => {
@@ -148,9 +154,46 @@
     });
   }
 
-  function update() {
+  const budgetField = $('[data-field="budget"]', form);
+  const hasFreeOffer = !!(budgetField && budgetField.hasAttribute('data-free-offer'));
+  const budgetInputs = hasFreeOffer ? $$('input[name="budget"]', budgetField) : [];
+  const budgetChips = hasFreeOffer ? $$('.budget-options .chip', budgetField) : [];
+  const budgetBadge = hasFreeOffer ? $('.budget-badge', budgetField) : null;
+  const offerCells = hasFreeOffer ? $('[data-offer-cells]', budgetField) : null;
+  const scrambleOffer = offerCells ? initCells(offerCells, false) : null;
+  let budgetPreviewText = hasFreeOffer && REDUCED ? '₹0 (free offer)' : null;
+
+  function lockBudgetInputs() {
+    budgetInputs.forEach((inp) => {
+      inp.disabled = true;
+      inp.checked = false;
+    });
+  }
+
+  function scrambleText(el, duration) {
+    const orig = el.dataset.orig || el.textContent;
+    el.dataset.orig = orig;
+    if (REDUCED) return;
+    const end = performance.now() + duration;
+    const tick = () => {
+      if (performance.now() >= end) { el.textContent = orig; return; }
+      let out = '';
+      for (const ch of orig) out += ch === ' ' ? ' ' : NOISE[Math.floor(Math.random() * NOISE.length)];
+      el.textContent = out;
+      setTimeout(tick, 45);
+    };
+    tick();
+  }
+
+  function update(opts) {
     const o = buildOrder();
-    preview.innerHTML = highlight(JSON.stringify(o, null, 2));
+    const previewOrder = budgetPreviewText ? Object.assign({}, o, { budget: budgetPreviewText }) : o;
+    preview.innerHTML = highlight(JSON.stringify(previewOrder, null, 2));
+    if (opts && opts.flashBudget) {
+      const budgetKey = $$('.j-key', preview).find((k) => k.textContent === '"budget"');
+      const budgetVal = budgetKey && budgetKey.nextElementSibling;
+      if (budgetVal) budgetVal.classList.add('j-flash');
+    }
     count.textContent = `${desc.value.length} / 4000`;
     desc.placeholder = PLACEHOLDERS[o.types[0] || 'none'];
 
@@ -160,6 +203,45 @@
     progress.parentElement.classList.toggle('ready', filled === 4);
     formProgress.textContent = progress.textContent;
     formProgress.parentElement.classList.toggle('ready', filled === 4);
+  }
+
+  if (hasFreeOffer) {
+    lockBudgetInputs();
+    if (REDUCED || typeof IntersectionObserver === 'undefined') {
+      budgetPreviewText = '₹0 (free offer)';
+      budgetField.classList.add('is-locked');
+    } else {
+      budgetField.classList.add('is-anim-pending');
+      const stage = $('#budget-stage', budgetField) || budgetField;
+      const bio = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        bio.disconnect();
+        setTimeout(() => {
+          budgetField.classList.add('is-locking');
+          if (budgetBadge) budgetBadge.textContent = 'applying free offer…';
+          budgetPreviewText = 'checking free offer...';
+          update({ flashBudget: true });
+
+          budgetChips.forEach((chip, i) => {
+            setTimeout(() => {
+              chip.classList.add('is-off');
+              const txt = $('.chip-text', chip);
+              if (txt) scrambleText(txt, 190);
+            }, i * 210);
+          });
+
+          setTimeout(() => {
+            budgetField.classList.remove('is-anim-pending', 'is-locking');
+            budgetField.classList.add('is-locked');
+            if (budgetBadge) budgetBadge.textContent = '₹0 · waived';
+            budgetPreviewText = '₹0 (free offer)';
+            if (scrambleOffer) scrambleOffer();
+            update({ flashBudget: true });
+          }, 2250);
+        }, 450);
+      }, { threshold: 0.25, rootMargin: '0px 0px -5% 0px' });
+      bio.observe(stage);
+    }
   }
 
   form.addEventListener('input', (e) => {
@@ -439,6 +521,7 @@
 
   $('#new-order').addEventListener('click', () => {
     form.reset();
+    if (hasFreeOffer) lockBudgetInputs();
     showErrors({});
     formErr.textContent = '';
     backToForm();
