@@ -80,7 +80,6 @@
   const desc = $('#f-desc');
   const count = $('#desc-count');
   const preview = $('#json-preview');
-  const progress = $('#preview-progress');
   const formProgress = $('#form-progress');
   const formErr = $('#form-err');
   const submitBtn = $('#submit-btn');
@@ -199,9 +198,7 @@
 
     const filled = [o.types.length > 0, o.description.length >= 20, !!o.name, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)]
       .filter(Boolean).length;
-    progress.textContent = filled === 4 ? 'ready to send' : `${filled} / 4 required fields`;
-    progress.parentElement.classList.toggle('ready', filled === 4);
-    formProgress.textContent = progress.textContent;
+    formProgress.textContent = filled === 4 ? 'ready to send' : `${filled} / 4 required fields`;
     formProgress.parentElement.classList.toggle('ready', filled === 4);
   }
 
